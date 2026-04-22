@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가족 AI 체험 체크리스트 | JoyPlay AI</title>
+<style>
+  :root {
+    --sage-50: #f4f8f4;
+    --sage-100: #e6efe6;
+    --sage-200: #cfe0cf;
+    --sage-300: #a8c7a8;
+    --sage-400: #84ad84;
+    --sage-500: #6b9b6b;
+    --sage-600: #547f54;
+    --sage-700: #416441;
+    --sage-800: #304a30;
+    --text: #2a3a2a;
+    --text-soft: #5a6b5a;
+    --white: #ffffff;
+    --border: #dfe8df;
+    --shadow: 0 4px 20px rgba(84, 127, 84, 0.08);
+    --shadow-hover: 0 8px 28px rgba(84, 127, 84, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(135deg, var(--sage-50) 0%, #ffffff 50%, var(--sage-100) 100%);
+    color: var(--text);
+    padding: 12px 20px;
+    line-height: 1.45;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 1760px;
+    margin: 0 auto;
+    height: calc(100vh - 24px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .title-badge {
+    display: inline-block;
+    background: var(--sage-100);
+    color: var(--sage-700);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--sage-800);
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: var(--text-soft);
+    font-size: 12px;
+  }
+
+  .notice {
+    background: var(--sage-100);
+    border-left: 3px solid var(--sage-500);
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: var(--sage-800);
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .notice::before {
+    content: "💡 ";
+    margin-right: 2px;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.45fr 1fr;
+    grid-auto-flow: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--sage-800);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--sage-100);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question-block {
+    margin-bottom: 10px;
+  }
+
+  .question-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .question-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage-700);
+    margin-bottom: 5px;
+  }
+
+  .default-tag {
+    display: inline-block;
+    background: var(--sage-50);
+    color: var(--sage-600);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-left: 4px;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .option {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-label {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.15s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .option:hover .option-label {
+    border-color: var(--sage-300);
+    background: var(--sage-50);
+  }
+
+  .option input:checked + .option-label {
+    background: var(--sage-500);
+    color: var(--white);
+    border-color: var(--sage-500);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(107, 155, 107, 0.3);
+  }
+
+  .video-info {
+    background: var(--sage-50);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .video-info strong {
+    color: var(--sage-700);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11.5px;
+  }
+
+  .prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  .prompt-meta {
+    font-size: 10px;
+    color: var(--text-soft);
+    background: var(--sage-50);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .prompt-box {
+    background: var(--sage-50);
+    border: 1px solid var(--sage-200);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Consolas', 'Monaco', 'Noto Sans KR', monospace;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .prompt-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  .prompt-wrap .prompt-box {
+    flex: 1;
+    padding-right: 40px;
+  }
+
+  .icon-copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--sage-200);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sage-600);
+    transition: all 0.15s ease;
+    z-index: 2;
+  }
+
+  .icon-copy-btn:hover {
+    background: var(--sage-100);
+    color: var(--sage-800);
+    border-color: var(--sage-400);
+  }
+
+  .icon-copy-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-copy-btn .ic-check { display: none; }
+
+  .icon-copy-btn.copied {
+    background: var(--sage-500);
+    color: var(--white);
+    border-color: var(--sage-500);
+    animation: pop 0.25s ease;
+  }
+
+  .icon-copy-btn.copied .ic-clip { display: none; }
+  .icon-copy-btn.copied .ic-check { display: inline-block; }
+
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .reset-btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 8px;
+    background: var(--white);
+    color: var(--sage-700);
+    border: 1.5px solid var(--sage-300);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+
+  .reset-btn:hover {
+    background: var(--sage-50);
+    border-color: var(--sage-500);
+    color: var(--sage-800);
+  }
+
+  .reset-btn.done {
+    background: var(--sage-500);
+    color: var(--white);
+    border-color: var(--sage-500);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  footer strong {
+    color: var(--sage-700);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: row; }
+    body { overflow: auto; }
+    .container { height: auto; }
+    .prompt-box { min-height: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div class="title-badge">어린이날 AI 체험 행사</div>
+      <h1>우리 가족 AI 그림·영상 체크리스트</h1>
+      <span class="subtitle">· 선택하면 프롬프트가 자동 생성됩니다</span>
+    </div>
+  </header>
+
+  <div class="notice">선택하지 않으시면 기본 설정으로 진행됩니다. 부담 없이 편하게 골라주세요!</div>
+
+  <div class="main-grid">
+    <!-- 이미지 선택 카드 -->
+    <div class="card">
+      <h2 class="card-title">🎨 이미지 선택</h2>
+      <div class="card-body">
+        <div class="question-block">
+          <label class="question-label">1. 원본 화풍<span class="default-tag">기본: 수채화</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="origin" value="watercolor" checked><span class="option-label">수채화</span></label>
+            <label class="option"><input type="radio" name="origin" value="crayon"><span class="option-label">크레파스·색연필</span></label>
+            <label class="option"><input type="radio" name="origin" value="pastel"><span class="option-label">파스텔</span></label>
+            <label class="option"><input type="radio" name="origin" value="pencil"><span class="option-label">연필 스케치</span></label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label class="question-label">2. 캐릭터 스타일<span class="default-tag">기본: 픽사 3D</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="character" value="pixar" checked><span class="option-label">픽사 3D</span></label>
+            <label class="option"><input type="radio" name="character" value="ghibli"><span class="option-label">지브리 애니</span></label>
+            <label class="option"><input type="radio" name="character" value="storybook"><span class="option-label">동화책</span></label>
+            <label class="option"><input type="radio" name="character" value="watercolor_illust"><span class="option-label">수채 일러스트</span></label>
+            <label class="option"><input type="radio" name="character" value="clay"><span class="option-label">클레이</span></label>
+            <label class="option"><input type="radio" name="character" value="cartoon"><span class="option-label">만화(카툰)</span></label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label class="question-label">3. 배경<span class="default-tag">기본: 꽃밭 공원</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="background" value="forest"><span class="option-label">마법 숲속</span></label>
+            <label class="option"><input type="radio" name="background" value="flower" checked><span class="option-label">꽃밭 공원</span></label>
+            <label class="option"><input type="radio" name="background" value="space"><span class="option-label">반짝이는 우주</span></label>
+            <label class="option"><input type="radio" name="background" value="ocean"><span class="option-label">바닷속</span></label>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label class="question-label">4. 비율<span class="default-tag">기본: 16:9</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="ratio" value="16:9" checked><span class="option-label">16:9 (가로)</span></label>
+            <label class="option"><input type="radio" name="ratio" value="9:16"><span class="option-label">9:16 (세로)</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 영상 선택 카드 -->
+    <div class="card">
+      <h2 class="card-title">🎬 영상 선택</h2>
+      <div class="card-body">
+        <div class="question-block">
+          <label class="question-label">5. 캐릭터 움직임<span class="default-tag">기본: 손잡고 걷기</span></label>
+          <div class="options">
+            <label class="option"><input type="radio" name="motion" value="walking" checked><span class="option-label">손잡고 걷기</span></label>
+            <label class="option"><input type="radio" name="motion" value="hugging"><span class="option-label">따뜻하게 껴안기</span></label>
+            <label class="option"><input type="radio" name="motion" value="running"><span class="option-label">신나게 뛰어다니기</span></label>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <strong>📌 영상 자동 설정</strong>
+          • 캐릭터 유지<br>
+          • 카메라 천천히 줌인<br>
+          • 배경 사운드 자동<br>
+          • 8초 (Veo 3.1)
+        </div>
+
+        <button class="reset-btn" id="resetBtn">↺ 초기화 (기본값으로)</button>
+      </div>
+    </div>
+
+    <!-- 이미지 프롬프트 -->
+    <div class="card">
+      <div class="prompt-header">
+        <h2 class="card-title" style="border:none; margin:0; padding:0;">🖼️ 이미지 프롬프트</h2>
+        <div class="prompt-meta">Nano Banana 2</div>
+      </div>
+      <div class="prompt-wrap">
+        <div class="prompt-box" id="imagePrompt"></div>
+        <button class="icon-copy-btn" data-target="imagePrompt" aria-label="이미지 프롬프트 복사" title="복사">
+          <svg class="ic-clip" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 영상 프롬프트 -->
+    <div class="card">
+      <div class="prompt-header">
+        <h2 class="card-title" style="border:none; margin:0; padding:0;">🎞️ 영상 프롬프트</h2>
+        <div class="prompt-meta">Veo 3.1 · 8s</div>
+      </div>
+      <div class="prompt-wrap">
+        <div class="prompt-box" id="videoPrompt"></div>
+        <button class="icon-copy-btn" data-target="videoPrompt" aria-label="영상 프롬프트 복사" title="복사">
+          <svg class="ic-clip" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ic-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 놀이치료사 <strong>박진희</strong> (JoyPlay AI)</footer>
+</div>
+
+<script>
+  const MAP = {
+    origin: {
+      watercolor: {
+        short: "watercolor",
+        en: "soft watercolor painting, visible brushstrokes, transparent washes, bleeding edges, gentle color diffusion, watercolor paper texture",
+        ko: "수채화"
+      },
+      crayon: {
+        short: "crayon and colored pencil",
+        en: "crayon and colored pencil drawing, visible waxy strokes, rough texture, layered colors, childlike hand-drawn feel, hatching marks",
+        ko: "크레파스·색연필"
+      },
+      pastel: {
+        short: "soft pastel chalk",
+        en: "soft pastel chalk drawing, muted pastel colors, gentle hazy tones, delicate pastel texture, dreamy soft color palette, powdery finish",
+        ko: "파스텔"
+      },
+      pencil: {
+        short: "pencil sketch",
+        en: "pencil sketch drawing, graphite lines, cross-hatching, light and shadow in grayscale, hand-drawn pencil texture, sketch style",
+        ko: "연필 스케치"
+      }
+    },
+    character: {
+      pixar: { en: "Pixar-style 3D animated character, soft cinematic lighting, expressive rounded features", ko: "픽사 3D 애니메이션" },
+      ghibli: { en: "Studio Ghibli anime style, hand-drawn warm colors, gentle atmosphere", ko: "지브리 애니" },
+      storybook: { en: "classic children's storybook illustration, charming and cozy", ko: "동화책 일러스트" },
+      watercolor_illust: { en: "delicate watercolor illustration with soft washes and gentle outlines", ko: "수채화 일러스트" },
+      clay: { en: "stop-motion claymation character, handcrafted clay textures", ko: "클레이" },
+      cartoon: { en: "bold clean outlines, flat vibrant colors, cartoon style illustration, smooth clean finish, no texture, no brush strokes", ko: "만화(카툰)" }
+    },
+    background: {
+      forest: { en: "a magical glowing forest with soft rays of light and floating sparkles", ko: "마법 숲속" },
+      flower: { en: "a sunny flower field park full of blooming spring flowers and soft breeze", ko: "꽃밭 공원" },
+      space: { en: "a sparkling outer space filled with glowing stars and pastel nebulae", ko: "반짝이는 우주" },
+      ocean: { en: "a beautiful underwater ocean scene with gentle sunbeams and colorful sea life", ko: "바닷속" }
+    },
+    ratio: {
+      "16:9": { en: "16:9 horizontal aspect ratio", ko: "16:9 가로" },
+      "9:16": { en: "9:16 vertical aspect ratio", ko: "9:16 세로" }
+    },
+    motion: {
+      walking: { en: "holding hands and walking together slowly with gentle smiles", ko: "손잡고 걷기", sound: "soft footsteps, gentle breeze, warm ambient music" },
+      hugging: { en: "sharing a warm heartfelt hug, eyes closed with peaceful joy", ko: "따뜻하게 껴안기", sound: "tender heartbeat, soft wind, warm emotional music" },
+      running: { en: "running and playing joyfully together with bright laughter", ko: "신나게 뛰어다니기", sound: "cheerful laughter, playful footsteps, uplifting music" }
+    }
+  };
+
+  function getSelection() {
+    const get = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+    return {
+      origin: get("origin"),
+      character: get("character"),
+      background: get("background"),
+      ratio: get("ratio"),
+      motion: get("motion")
+    };
+  }
+
+  function buildImagePrompt(s) {
+    const o = MAP.origin[s.origin];
+    const c = MAP.character[s.character];
+    const b = MAP.background[s.background];
+    const r = MAP.ratio[s.ratio];
+
+    if (s.character === "cartoon") {
+      return `[PRIMARY ART STYLE — MUST BE DOMINANT]: ${c.en}.
+
+Transform the uploaded family drawing into a high-quality AI cartoon illustration. The final image MUST strongly and clearly showcase the cartoon style features listed above — bold clean outlines, flat vibrant colors, and smooth clean surfaces are the single most defining visual element of the result and must remain highly visible everywhere in the image. The cartoon style takes FULL PRIORITY over any original medium texture: do NOT carry over watercolor washes, crayon strokes, pastel grain, pencil marks, or any other ${o.short} texture into the final output. The source drawing is used ONLY as a reference for composition, poses, and the subjects shown.
+
+• Keep the original composition, poses, and number of subjects and characters in the original drawing exactly as drawn (including any people, animals, or other creatures — do not add, remove, or change them).
+• Render every one of the subjects and characters in the original drawing in a clean cartoon illustration style with bold outlines and flat vibrant colors.
+• Place the subjects and characters in the original drawing naturally inside ${b.en}, with the background also rendered in the same clean cartoon illustration style (no texture, no brush strokes).
+• Warm cinematic lighting, dreamy heartwarming atmosphere, harmonious color palette.
+• Aspect ratio: ${r.en}.
+• no text, no letters, no words, no captions, no signatures, no watermarks.`;
+    }
+
+    return `[PRIMARY ART STYLE — MUST BE DOMINANT]: ${o.en}.
+
+Transform the uploaded family drawing into a high-quality AI artwork. The final image MUST strongly and clearly showcase the ${o.short} medium characteristics listed above — these textures, strokes, and surface qualities are the single most defining visual element of the result and must remain highly visible everywhere in the image.
+
+• Keep the original composition, poses, and number of subjects and characters in the original drawing exactly as drawn (including any people, animals, or other creatures — do not add, remove, or change them).
+• Render every one of the subjects and characters in the original drawing in ${c.en}, while unmistakably preserving the ${o.short} texture, strokes, and color treatment across the entire scene (all subjects and characters, background, and details).
+• Place the subjects and characters in the original drawing naturally inside ${b.en}, with the background also rendered in the same ${o.short} medium style.
+• Warm cinematic lighting, dreamy heartwarming atmosphere, harmonious color palette.
+• Aspect ratio: ${r.en}.
+• no text, no letters, no words, no captions, no signatures, no watermarks.`;
+  }
+
+  function buildVideoPrompt(s) {
+    const c = MAP.character[s.character];
+    const b = MAP.background[s.background];
+    const m = MAP.motion[s.motion];
+    const r = MAP.ratio[s.ratio];
+
+    return `An 8-second cinematic heartwarming animation.
+
+Subject: the exact same subjects and characters from the reference image, rendered in ${c.en}. Keep faces, outfits, proportions, species, and every visual detail perfectly consistent with the source image. Preserve the EXACT number and types of characters shown in the reference (people, animals, or any other creatures) — do not add any new characters, do not remove existing ones, do not change the number of characters, do not replace or modify any character's identity or species.
+
+Scene: ${b.en}.
+
+Action: the exact same subjects and characters from the reference image are ${m.en} throughout the full 8 seconds. Natural, smooth, lifelike motion.
+
+Camera: very slow smooth zoom-in, steady cinematic dolly, shallow depth of field.
+
+Lighting: warm golden soft light, gentle bokeh, dreamy heartwarming mood.
+
+Audio: ${m.sound}, fitting the scene ambience naturally.
+
+Aspect ratio: ${r.en}.
+Duration: 8 seconds.
+no text, no letters, no words, no captions, no subtitles, no watermarks.`;
+  }
+
+  function render() {
+    const s = getSelection();
+    document.getElementById("imagePrompt").textContent = buildImagePrompt(s);
+    document.getElementById("videoPrompt").textContent = buildVideoPrompt(s);
+  }
+
+  document.querySelectorAll('input[type="radio"]').forEach(el => {
+    el.addEventListener("change", render);
+  });
+
+  document.querySelectorAll(".icon-copy-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById(btn.dataset.target).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.classList.add("copied");
+      setTimeout(() => btn.classList.remove("copied"), 2000);
+    });
+  });
+
+  const DEFAULTS = {
+    origin: "watercolor",
+    character: "pixar",
+    background: "flower",
+    ratio: "16:9",
+    motion: "walking"
+  };
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    Object.entries(DEFAULTS).forEach(([name, value]) => {
+      const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+      if (input) input.checked = true;
+    });
+    render();
+    const btn = document.getElementById("resetBtn");
+    btn.classList.add("done");
+    const original = btn.textContent;
+    btn.textContent = "✅ 기본값으로 초기화됨";
+    setTimeout(() => {
+      btn.classList.remove("done");
+      btn.textContent = original;
+    }, 1400);
+  });
+
+  render();
+</script>
+</body>
+</html>
